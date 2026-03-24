@@ -65,7 +65,7 @@ const Pipeline = () => {
   /* -------- FETCH DEALS -------- */
   const fetchDeals = async () => {
     try {
-      const res = await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/deals`);
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/deals`);
       if (!res.ok) throw new Error("Failed to fetch");
       const data = await res.json();
 
@@ -112,7 +112,7 @@ const Pipeline = () => {
         probability: form.probability
       };
 
-      await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/deals`, {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/deals`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -135,7 +135,7 @@ const Pipeline = () => {
   const handleDeleteDeal = async () => {
     if (!selectedDeal) return;
     try {
-      await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/deals/${selectedDeal.id}`, {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/deals/${selectedDeal.id}`, {
         method: "DELETE"
       });
       fetchDeals();
@@ -163,7 +163,7 @@ const Pipeline = () => {
     });
 
     try {
-      await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/deals/${draggedDeal.id}`, {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/deals/${draggedDeal.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ stage: stageId })

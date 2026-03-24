@@ -24,7 +24,7 @@ const Index = () => {
   const [recentActivities, setRecentActivities] = useState([]);
 
   const fetchDashboardStats = () => {
-    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/dashboard`)
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/dashboard`)
       .then(res => res.json())
       .then(data => {
         if (data.stats) setStats(data.stats);
@@ -40,7 +40,7 @@ const Index = () => {
   useEffect(() => {
     fetchDashboardStats();
 
-    const socket = io(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}`);
+    const socket = io(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}`);
     socket.on('dashboard_update', () => {
       fetchDashboardStats();
     });

@@ -78,7 +78,7 @@ export default function Billing() {
   const [invoicesData, setInvoicesData] = useState([]);
 
   useEffect(() => {
-    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/subscription`)
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/subscription`)
       .then(res => res.json())
       .then(data => {
         if (data && data.plan) {
@@ -87,7 +87,7 @@ export default function Billing() {
       })
       .catch(console.error);
 
-    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/app-invoices`)
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/app-invoices`)
       .then(res => res.json())
       .then(data => setInvoicesData(data))
       .catch(console.error);
@@ -115,7 +115,7 @@ export default function Billing() {
 
   const confirmUpgrade = () => {
     const amount = selectedPlan === "Free" ? 0 : 2999;
-    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/subscription`, {
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/subscription`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ plan: selectedPlan, amount, status: "Active" })
     })
@@ -147,7 +147,7 @@ export default function Billing() {
       return;
     }
 
-    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/subscription`, {
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/subscription`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         cardLast4: paymentDetails.cardNumber.slice(-4),

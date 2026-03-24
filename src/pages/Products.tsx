@@ -132,7 +132,7 @@ const Products = () => {
   /* ---------------- FETCH ---------------- */
   const fetchProducts = async () => {
     try {
-      const res = await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/products`);
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/products`);
       const data = await res.json();
       // Since revenue isn't tracked per product in DB yet, calculate it or default
       const extendedData = data.map((p: Product) => ({
@@ -171,7 +171,7 @@ const Products = () => {
       stock: Number(form.stock),
       maxStock: Number(form.maxStock),
     };
-    await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/products`, {
+    await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/products`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -188,7 +188,7 @@ const Products = () => {
       stock: Number(form.stock),
       maxStock: Number(form.maxStock),
     };
-    await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/products/${selectedProduct.id}`, {
+    await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/products/${selectedProduct.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -199,7 +199,7 @@ const Products = () => {
 
   /* ---------------- DELETE ---------------- */
   const handleDelete = async () => {
-    await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/products/${selectedProduct.id}`, {
+    await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/products/${selectedProduct.id}`, {
       method: 'DELETE'
     });
     fetchProducts();

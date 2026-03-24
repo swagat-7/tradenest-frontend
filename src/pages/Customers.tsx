@@ -61,7 +61,7 @@ const Customers = () => {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const fetchCustomers = async () => {
     try {
-      const res = await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/customers`);
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/customers`);
       if (res.ok) {
         const data = await res.json();
         setCustomers(data);
@@ -142,7 +142,7 @@ const Customers = () => {
     };
 
     try {
-      await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/customers`, {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/customers`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newCustomer),
@@ -389,7 +389,7 @@ const Customers = () => {
                 className="bg-destructive"
                 onClick={async () => {
                   try {
-                    await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/customers/${selectedCustomer.id}`, {
+                    await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/customers/${selectedCustomer.id}`, {
                       method: "DELETE",
                     });
                     fetchCustomers();

@@ -17,7 +17,7 @@ const Team = () => {
   // Fetch team members from backend
   const fetchTeam = async () => {
     try {
-      const res = await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/roles`);
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/roles`);
       const data = await res.json();
       setTeam(data);
     } catch (error) {
@@ -39,7 +39,7 @@ const Team = () => {
     if (!name || !email) return;
 
     try {
-      const res = await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/roles`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/roles`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, role: Role })
@@ -58,7 +58,7 @@ const Team = () => {
 
   const removeMember = async (id: string) => {
     try {
-      await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/roles/${id}`, { method: 'DELETE' });
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/roles/${id}`, { method: 'DELETE' });
       fetchTeam(); // Refresh list
     } catch (error) {
       console.error("Error removing member:", error);
