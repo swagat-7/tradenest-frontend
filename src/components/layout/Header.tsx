@@ -14,7 +14,7 @@ import {
 import { useNavigate } from "react-router-dom";
 
 type Notification = {
-  id: number;
+  id: string;
   title: string;
   desc: string;
   time: string;
@@ -31,7 +31,7 @@ export function Header() {
       if (storedUser) {
         const parsedUser = JSON.parse(storedUser);
         try {
-          const res = await fetch(`http://localhost:5000/api/profile/${parsedUser.id}`);
+          const res = await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/profile/${parsedUser.id}`);
           const data = await res.json();
           if (res.ok && data) {
             setUser(data);
@@ -75,7 +75,7 @@ export function Header() {
   ]);
 
   /* Remove single notification */
-  const removeNotification = (id: number) => {
+  const removeNotification = (id: string) => {
     setNotifications(prev => prev.filter(n => n.id !== id));
   };
 

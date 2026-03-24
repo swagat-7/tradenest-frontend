@@ -63,7 +63,7 @@ const Settings = () => {
       currentUserId = JSON.parse(storedUser).id;
     }
 
-    fetch(`http://localhost:5000/api/profile/${currentUserId}`)
+    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/profile/${currentUserId}`)
       .then(res => res.json())
       .then(data => {
         if (data && data.name) {
@@ -80,7 +80,7 @@ const Settings = () => {
       })
       .catch(err => console.error("Error fetching profile", err));
 
-    fetch('http://localhost:5000/api/team')
+    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/team`)
       .then(res => res.json())
       .then(data => setTeam(data))
       .catch(console.error);
@@ -91,7 +91,7 @@ const Settings = () => {
     let currentUserId = 1;
     if (storedUser) currentUserId = JSON.parse(storedUser).id;
 
-    fetch(`http://localhost:5000/api/profile/${currentUserId}`, {
+    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/profile/${currentUserId}`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: `${profile.firstName} ${profile.lastName}`, email: profile.email, phone: profile.phone, role: profile.role })
     }).then(() => toast({ title: "Saved", description: "Profile changes have been saved." }));
@@ -102,7 +102,7 @@ const Settings = () => {
     let currentUserId = 1;
     if (storedUser) currentUserId = JSON.parse(storedUser).id;
 
-    fetch(`http://localhost:5000/api/company/${currentUserId}`, {
+    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/company/${currentUserId}`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(company)
     }).then(() => toast({ title: "Saved", description: "Company details updated successfully." }));
@@ -115,7 +115,7 @@ const Settings = () => {
 
     const newNotifs = { ...notifications, [key]: value };
     setNotifications(newNotifs);
-    fetch(`http://localhost:5000/api/profile/${currentUserId}/notifications`, {
+    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/profile/${currentUserId}/notifications`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newNotifs)
     }).then(() => toast({ title: "Notification Updated", description: "Notification settings saved." }));
@@ -136,7 +136,7 @@ const Settings = () => {
     let currentUserId = 1;
     if (storedUser) currentUserId = JSON.parse(storedUser).id;
 
-    fetch(`http://localhost:5000/api/profile/${currentUserId}/password`, {
+    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/profile/${currentUserId}/password`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ currentPassword: passwordForm.currentPassword, newPassword: passwordForm.newPassword })
     }).then(async (res) => {
@@ -151,12 +151,12 @@ const Settings = () => {
     let currentUserId = 1;
     if (storedUser) currentUserId = JSON.parse(storedUser).id;
 
-    fetch(`http://localhost:5000/api/profile/${currentUserId}/2fa`, { method: 'POST' })
+    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/profile/${currentUserId}/2fa`, { method: 'POST' })
       .then(() => toast({ title: "2FA Enabled", description: "Two-factor authentication enabled." }));
   };
 
   const addTeamMember = () => {
-    fetch('http://localhost:5000/api/team', {
+    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/team`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newMember)
     }).then(res => res.json()).then(data => {
@@ -168,7 +168,7 @@ const Settings = () => {
   };
 
   const updateTeamMember = () => {
-    fetch(`http://localhost:5000/api/team/${editMember.id}`, {
+    fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/team/${editMember.id}`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ role: editMember.role })
     }).then(res => res.json()).then(data => {

@@ -1,10 +1,10 @@
 import { useSearchParams, useNavigate } from "react-router-dom";
 
 /* ---------------- TYPES ---------------- */
-type Lead = { id: number; name: string; email: string };
-type Customer = { id: number; name: string };
-type Product = { id: number; name: string };
-type Order = { id: number; orderNo: string };
+type Lead = { id: string; name: string; email: string };
+type Customer = { id: string; name: string };
+type Product = { id: string; name: string };
+type Order = { id: string; orderNo: string };
 
 type SearchResult =
   | { type: "Lead"; label: string; route: string }

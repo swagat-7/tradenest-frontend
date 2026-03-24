@@ -65,7 +65,7 @@ const categoryColors = {
 };
 
 interface Report {
-  id: number;
+  id: string;
   name: string;
   category: string;
   frequency: string;
@@ -98,7 +98,7 @@ const Reports = () => {
   /* ---------------- FETCH REPORTS ---------------- */
   const fetchReports = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/reports");
+      const res = await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/reports`);
       if (!res.ok) throw new Error("Failed to fetch");
       const data = await res.json();
 
@@ -111,7 +111,7 @@ const Reports = () => {
         HR: Users,
       };
 
-      const mappedReports = data.map((r: { id: number; name: string; category: string; frequency: string; lastRun: string | null }) => ({
+      const mappedReports = data.map((r: { id: string; name: string; category: string; frequency: string; lastRun: string | null }) => ({
         ...r,
         // Map icon based on category, default to TrendingUp
         icon: iconMap[r.category] || TrendingUp,
@@ -135,7 +135,7 @@ const Reports = () => {
     if (!form.name) return;
 
     try {
-      await fetch("http://localhost:5000/api/reports", {
+      await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/reports`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -167,7 +167,7 @@ const Reports = () => {
     setSelectedReport({ ...report, lastRun: now });
 
     try {
-      await fetch(`http://localhost:5000/api/reports/${report.id}/run`, {
+      await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/reports/${report.id}/run`, {
         method: "PUT"
       });
     } catch (error) {
@@ -201,7 +201,7 @@ const Reports = () => {
     // Also delete from backend? The original code deleted it from the list.
     // Let's implement delete.
     if (selectedReport) {
-      fetch(`http://localhost:5000/api/reports/${selectedReport.id}`, { method: "DELETE" })
+      fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/reports/${selectedReport.id}`, { method: "DELETE" })
         .then(() => fetchReports())
         .catch(err => console.error(err));
     }

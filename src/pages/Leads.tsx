@@ -50,7 +50,7 @@ const statusColors = {
 type LeadStatus = keyof typeof statusColors;
 
 interface Lead {
-  id: number;
+  id: string;
   name: string;
   email: string;
   company: string;
@@ -72,7 +72,7 @@ const Leads = () => {
   const [leads, setLeads] = useState<Lead[]>([]);
   const fetchLeads = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/leads");
+      const res = await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/leads`);
       if (res.ok) {
         const data = await res.json();
         setLeads(data);
@@ -128,7 +128,7 @@ const Leads = () => {
     };
 
     try {
-      await fetch("http://localhost:5000/api/leads", {
+      await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newLead),
@@ -382,7 +382,7 @@ const Leads = () => {
             <Button
               onClick={async () => {
                 try {
-                  await fetch(`http://localhost:5000/api/leads/${selectedLead.id}`, {
+                  await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/leads/${selectedLead.id}`, {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(selectedLead),
@@ -411,7 +411,7 @@ const Leads = () => {
                 className="bg-destructive"
                 onClick={async () => {
                   try {
-                    await fetch(`http://localhost:5000/api/leads/${selectedLead.id}`, {
+                    await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/leads/${selectedLead.id}`, {
                       method: "DELETE",
                     });
                     fetchLeads();

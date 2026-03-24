@@ -110,7 +110,7 @@ const Orders = () => {
   /* ---------------- FETCH ---------------- */
   const fetchOrders = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/orders');
+      const res = await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/orders`);
       const data = await res.json();
       setOrders(data);
     } catch (err) {
@@ -159,7 +159,7 @@ const Orders = () => {
       status: form.status,
     };
 
-    await fetch('http://localhost:5000/api/orders', {
+    await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/orders`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -178,7 +178,7 @@ const Orders = () => {
       items: Number(form.items),
       status: form.status,
     };
-    await fetch(`http://localhost:5000/api/orders/${selectedOrder.id}`, {
+    await fetch(`\$\{import.meta.env.VITE_API_URL || 'http://localhost:5000'\}/api/orders/${selectedOrder.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)

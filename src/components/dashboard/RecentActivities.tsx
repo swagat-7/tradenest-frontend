@@ -22,7 +22,7 @@ const getIconProps = (type: string) => {
 };
 
 interface Activity {
-  id: number;
+  id: string;
   type: string;
   title: string;
   description: string;
